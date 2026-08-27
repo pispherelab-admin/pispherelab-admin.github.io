@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="OREV">
+  <rect width="512" height="512" fill="#F5F1EA"/>
+  <ellipse cx="256" cy="250" rx="180" ry="180" fill="#E3EFF2"/>
+  <rect x="196" y="96" width="120" height="86" rx="8" fill="#A9C7D3"/>
+  <rect x="186" y="182" width="140" height="234" rx="14" fill="#FFFDF9"/>
+  <rect x="186.5" y="182.5" width="139" height="233" rx="13.5" fill="none"
+        stroke="#183642" stroke-opacity="0.12"/>
+  <text x="252" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+        font-size="30" font-weight="500" letter-spacing="9" fill="#183642">OREV</text>
+</svg>

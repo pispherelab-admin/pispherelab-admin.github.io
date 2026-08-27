@@ -1,0 +1,21 @@
+{
+  "name": "orev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OREV — Reveal Your Origin. Brand commerce site. Zero dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node scripts/check-render.mjs",
+    "check:visual": "node scripts/shoot.mjs",
+    "check:interactions": "node scripts/check-interactions.mjs",
+    "build:og": "node scripts/make-og.mjs",
+    "set-url": "node scripts/set-site-url.mjs",
+    "pack": "node scripts/pack.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

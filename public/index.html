@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>OREV — Reveal Your Origin</title>
+<meta name="description" content="OREV — Korean skincare made for hot, humid days. Water Veil Cream is a lightweight barrier gel cream for calm hydration and a clear glow." />
+<meta name="theme-color" content="#F5F1EA" />
+<meta name="color-scheme" content="light" />
+
+<!-- Link preview / ad creative. Run `npm run set-url https://yourdomain` once the
+     domain exists to turn these into absolute URLs, which Meta prefers. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="OREV" />
+<meta property="og:title" content="OREV — Reveal Your Origin" />
+<meta property="og:description" content="Korean skincare made for hot, humid days. Calm hydration. Clear glow." />
+<meta property="og:image" content="/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="OREV Water Veil Cream — Reveal Your Origin." />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500&display=swap"
+/>
+
+<link rel="stylesheet" href="/styles/tokens.css" />
+<link rel="stylesheet" href="/styles/base.css" />
+<link rel="stylesheet" href="/styles/components.css" />
+<link rel="stylesheet" href="/styles/pages.css" />
+
+<link rel="modulepreload" href="/js/app.js" />
+<link rel="modulepreload" href="/js/config/brand.js" />
+<link rel="modulepreload" href="/js/pages/home.js" />
+</head>
+
+<body>
+<a class="skip-link" href="#view">Skip to content</a>
+
+<div id="site-header"></div>
+
+<main id="view" tabindex="-1">
+  <!-- The home page renders here on first paint. -->
+  <div class="shell" style="padding-block:6rem">
+    <p class="eyebrow">OREV</p>
+    <p class="lead">Loading…</p>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<noscript>
+  <div class="shell" style="padding-block:4rem;display:grid;gap:1rem;max-width:60ch">
+    <h1 class="h2">OREV — Reveal Your Origin.</h1>
+    <p class="body">
+      Korean skincare made for hot, humid days. Water Veil Cream is a lightweight
+      barrier gel cream for calm hydration and a clear glow. 50 ml.
+    </p>
+    <p class="body">
+      This site needs JavaScript to browse. Formulated in Korea. Made for hot, humid days.
+    </p>
+  </div>
+</noscript>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

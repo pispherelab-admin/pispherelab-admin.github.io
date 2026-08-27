@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OREV">
+  <rect width="64" height="64" rx="10" fill="#F5F1EA"/>
+  <rect x="21" y="10" width="22" height="15" rx="2" fill="#A9C7D3"/>
+  <rect x="19" y="25" width="26" height="30" rx="3" fill="#FFFDF9" stroke="#183642" stroke-opacity="0.14"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Inter, system-ui, sans-serif"
+        font-size="11" font-weight="500" letter-spacing="1.4" fill="#183642">OREV</text>
+</svg>

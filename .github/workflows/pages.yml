@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The site has no build step; this only verifies every page still renders
+      # and that no invented price or claim has crept into the copy.
+      - name: Check pages render
+        run: node scripts/check-render.mjs
+
+      # GitHub Pages serves 404.html for any unknown path. Copying the app shell
+      # there gives the single-page router its fallback, the same job _redirects
+      # does on Cloudflare and Netlify.
+      - name: Add SPA fallback
+        run: cp public/index.html public/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,3 @@
+# SPA fallback — every unknown path renders the app shell.
+# Used by Cloudflare Pages and Netlify. Static files always win first.
+/*    /index.html   200

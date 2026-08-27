@@ -1,0 +1,11 @@
+{
+  // Cloudflare deploy config. The site is static, so this is an assets-only
+  // Worker: no server code, just public/ with a single-page-app fallback so
+  // deep links like /shop/water-veil-cream resolve on a direct hit.
+  "name": "orev",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
