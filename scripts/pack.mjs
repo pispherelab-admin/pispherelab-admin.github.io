@@ -13,16 +13,10 @@ import { deflateRawSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep } from 'node:path';
 
-const SRC = fileURLToPath(new URL('../public', import.meta.url));
+// dist/ is what gets uploaded: the source tree plus a real HTML file for every
+// route, plus deploy/_redirects at the root. Build it first with `npm run build`.
+const SRC = fileURLToPath(new URL('../dist', import.meta.url));
 const OUT = fileURLToPath(new URL('../orev-deploy.zip', import.meta.url));
-
-/**
- * Host config that must sit at the zip root but not in public/.
- * `_redirects` is the SPA fallback for Cloudflare Pages and Netlify; the
- * Workers CLI deploy rejects it as a redirect loop because wrangler.jsonc
- * already handles SPA routing, so it lives outside the asset directory.
- */
-const EXTRA = fileURLToPath(new URL('../deploy', import.meta.url));
 
 /* ---- CRC-32 --------------------------------------------------------------- */
 const CRC_TABLE = (() => {
@@ -66,10 +60,13 @@ async function walk(dir, out = []) {
 // Zip entry names always use forward slashes, whatever the platform uses.
 const rel = (root, file) => relative(root, file).split(sep).join('/');
 
-const files = [
-  ...(await walk(SRC)).sort().map((file) => [file, rel(SRC, file)]),
-  ...(await walk(EXTRA).catch(() => [])).sort().map((file) => [file, rel(EXTRA, file)]),
-];
+const found = await walk(SRC).catch(() => null);
+if (!found) {
+  console.error('dist/ not found. Run `npm run build` first.');
+  process.exit(1);
+}
+
+const files = found.sort().map((file) => [file, rel(SRC, file)]);
 
 const locals = [];
 const central = [];

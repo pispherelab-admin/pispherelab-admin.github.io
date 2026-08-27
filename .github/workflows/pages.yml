@@ -29,17 +29,17 @@ jobs:
       - name: Check pages render
         run: node scripts/check-render.mjs
 
-      # GitHub Pages serves 404.html for any unknown path. Copying the app shell
-      # there gives the single-page router its fallback, the same job _redirects
-      # does on Cloudflare and Netlify.
-      - name: Add SPA fallback
-        run: cp public/index.html public/404.html
+      # Writes dist/: every route as a real file with its own title, description
+      # and og tags. Without it a deep link is a 404 with the shell as its body,
+      # and Meta will not read og tags off a 404 when it builds a link preview.
+      - name: Pre-render routes
+        run: node scripts/prerender.mjs "https://pispherelab-admin.github.io"
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: dist
 
   deploy:
     needs: build

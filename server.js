@@ -6,7 +6,10 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
+// Serves public/ by default. Point SERVE_DIR at dist to check a built copy
+// exactly as a static host would serve it.
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+const ROOT = join(HERE, process.env.SERVE_DIR || 'public');
 const PORT = Number(process.env.PORT) || 4173;
 
 const TYPES = {
@@ -50,7 +53,17 @@ const server = createServer(async (req, res) => {
     return res.end();
   }
 
-  const target = resolvePath(new URL(req.url, 'http://localhost').pathname);
+  // A malformed request line (`//`, a bare authority) must not take the
+  // process down.
+  let pathname;
+  try {
+    pathname = new URL(req.url, 'http://localhost').pathname;
+  } catch {
+    res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' });
+    return res.end('Bad request');
+  }
+
+  const target = resolvePath(pathname);
   if (!target) {
     res.writeHead(400);
     return res.end('Bad request');
