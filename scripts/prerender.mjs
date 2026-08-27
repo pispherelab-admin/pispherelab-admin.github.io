@@ -75,6 +75,11 @@ function buildPage({ title, description, body, path }) {
     const url = `${SITE}${path === '/' ? '/' : path}`;
     html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
     html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
+    // Meta will not resolve a relative og:image when it scrapes a link.
+    html = html.replace(
+      /<meta property="og:image" content="\/([^"]*)" \/>/,
+      `<meta property="og:image" content="${SITE}/$1" />`,
+    );
   }
 
   // Scroll reveals start transparent; without JS they would never appear.
